@@ -1,66 +1,75 @@
 # DSH Mobile Console
 
-An Android client for the **DeepSeek Harness (DSH)** — plus a tiny PC-side bridge — that lets you
-drive a harness running on your computer from your phone, over your LAN or over the internet,
-without handing your session to a random browser.
+![Android](https://img.shields.io/badge/Platform-Android-green?logo=android)
+![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple?logo=kotlin)
+![Tests](https://img.shields.io/badge/Unit%20Tests-450%20green-success)
+![Version](https://img.shields.io/badge/Version-0.19.0-orange)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-The Android app is a fork of the open-source **DSH Mobile** app (MIT — see `LICENSE` and the
-credits below), extended here with a device-token bridge mode and a scan-to-pair Web UI mode.
+**DSH 手机远程控制台** —— 在手机上远程驾驶运行于电脑的 DeepSeek Harness（DSH）：局域网或公网均可，不必把会话交给一个随机的浏览器标签页。
 
-## Two ways in
+> 本项目是开源 **DSH Mobile** 应用（MIT）的增强分支：在保留原应用全部能力的基础上，新增了**设备令牌桥接模式**与**扫码配对 Web UI 模式**。
 
-| Mode | How it works | Best for |
+---
+
+## 🔌 两种接入方式
+
+| 模式 | 工作原理 | 适用场景 |
 |---|---|---|
-| **Bridge mode** | A small Node.js reverse proxy (`bridge/`) on the PC enrolls phones with per-device tokens and forwards the app's native protocol to a local `dsh web` | Full native app UI, LAN, per-device revoke, audit log |
-| **Scan mode (Web UI)** | Scan the QR shown by the [`dsh-remote-web-ui`](https://www.npmjs.com/package/@linxin666/dsh-remote-web-ui) plugin; the official Web GUI opens inside the app's hardened WebView (https-only domain whitelist by default, opt-in LAN direct, anchored to the plugin's stable relay origin) | Zero-config remote access through the plugin's Cloudflare tunnel — works from mobile data, no firewall changes |
+| **桥接模式** | 电脑端运行单文件 Node.js 反向代理（[`bridge/`](bridge/)），按设备签发令牌，将 App 的原生协议转发给本机 `dsh web` | 完整原生 UI · 局域网 · 按设备吊销 · 审计日志 |
+| **扫码模式（Web UI）** | 扫描 [`dsh-remote-web-ui`](https://www.npmjs.com/package/@linxin666/dsh-remote-web-ui) 插件展示的二维码，在 App 的加固 WebView 内打开官方 Web 界面 | 零配置公网访问（插件自带 Cloudflare 隧道）· 手机流量直连 · 免改防火墙 |
 
-Both modes live side by side; neither touches the other's state.
+两种模式相互独立、并存共存，互不干扰对方状态。
 
-## Security posture
+## 🔒 安全设计
 
-- **Scan mode**: a scanned URL is attacker-controlled until proven otherwise. Only `https` on
-  `*.dsh-market.com` / `*.trycloudflare.com` loads; plain-http LAN IP literals are admitted only
-  behind an explicit on-screen toggle (default off) because the pairing token rides the URL.
-  Every in-page navigation re-passes the same gate. SSL errors are refused outright.
-- **Bridge mode**: per-device 64-hex tokens, cookie-exchange handshake, fail-closed proxy
-  (no credential → no forward), device revocation effective immediately across processes.
-- The native pairing flow (dsh-relay QR payloads) and this project's scan mode are mutually
-  incompatible by design: a relay JSON payload scanned in Web-UI mode is refused, not paired.
+**扫码模式** —— 扫到的 URL 在被证明安全之前都视为攻击者可控：
 
-See `SECURITY.md` (from upstream) for the base app's trust model.
+- 仅允许 `https` 加载 `*.dsh-market.com` / `*.trycloudflare.com` 白名单域名
+- 明文 http 的局域网 IP 默认拒绝，需屏幕上显式开关（配对令牌走 URL，风险自担）
+- 每次页内导航重新过闸，SSL 错误一律拒绝
 
-## Building the app
+**桥接模式**：
+
+- 每设备 64 位 hex 令牌 · cookie 交换握手
+- 失败关闭（fail-closed）：无凭据不转发
+- 设备吊销跨进程即时生效
+
+原生配对流程（dsh-relay 二维码）与本项目的扫码模式**按设计互不兼容**：在 Web-UI 模式下扫到 relay JSON 载荷会被拒绝而非配对。基础应用信任模型见 [`SECURITY.md`](SECURITY.md)。
+
+## 🏗 构建与测试
+
+要求：JDK 17、Android SDK 35（`local.properties` 或 `ANDROID_HOME`）。
 
 ```bash
-# JDK 17, Android SDK 35 (local.properties or ANDROID_HOME)
-./gradlew :app:assembleDebug
-# release (unsigned unless DSH_KEYSTORE etc. are provided)
-DSH_VERSION_NAME=0.19.0 ./gradlew :app:assembleRelease
+./gradlew :app:assembleDebug            # Debug 构建
+DSH_VERSION_NAME=0.19.0 ./gradlew :app:assembleRelease   # Release（未提供 keystore 时为未签名）
+
+# 单元测试：覆盖 :app / :core / :conformance，共 450 个
+./gradlew :app:testDebugUnitTest
 ```
 
-Unit tests (450 across `:app`, `:core`, `:conformance`): `./gradlew :app:testDebugUnitTest`.
+## 🌉 电脑端桥接
 
-## The bridge
+见 [`bridge/README.md`](bridge/README.md)。单文件 Node ≥ 20 服务：
 
-See [`bridge/README.md`](bridge/README.md). It is a single-file Node ≥ 20 service: `node bridge.js
-bridge.config.json`. It stores nothing about you beyond `devices.json` (device ids, names, token
-hashes) and an append-only audit log, both local to its directory.
+```bash
+node bridge.js bridge.config.json
+```
 
-## Credits & license
+本地仅存储 `devices.json`（设备 ID、名称、令牌哈希）与追加式审计日志，均不出本机目录。
 
-- **MIT**, this repository and upstream — see [`LICENSE`](LICENSE) ("DSH Mobile contributors").
-- The Android app builds on the open-source **DSH Mobile** project and its contributors
-  (`com.labteto.dshmobile`); its architecture, wire protocol implementation and test harness
-  (`core/`, `conformance/`, `mock-harness/`) are theirs.
-- Scan mode interoperates with — but is not part of —
-  [`@linxin666/dsh-remote-web-ui`](https://www.npmjs.com/package/@linxin666/dsh-remote-web-ui),
-  a third-party plugin for the DeepSeek Harness.
-- "DeepSeek Harness" and DSH are products of their respective owners; this project is an
-  independent client and is not affiliated with them.
+## 🙏 Credits 与许可
 
-## Status
+- 本仓库与上游均以 **MIT** 发布（见 [`LICENSE`](LICENSE)）
+- Android 应用基于开源 **DSH Mobile**（`com.labteto.dshmobile`）构建：其架构、线协议实现与测试基建（`core/`、`conformance/`、`mock-harness/`）归上游贡献者所有
+- 扫码模式与 [`@linxin666/dsh-remote-web-ui`](https://www.npmjs.com/package/@linxin666/dsh-remote-web-ui) 互操作，但不是它的一部分
+- "DeepSeek Harness"/DSH 归其所有者所有；本项目是独立客户端，与其无隶属关系
 
-v0.19.0 — scan-to-pair Web UI mode (S1–S6 of the phase-2 plan), 450 unit tests green,
-logic-level adversarial coverage for the QR gate. Real-device acceptance of the camera and
-WebView runtime paths is in progress; see the release notes for what is and is not yet
-verified on hardware.
+## 📍 状态
+
+**v0.19.0** —— 扫码配对 Web UI 模式（Phase-2 计划 S1–S6）完成，450 个单元测试全绿，QR 门禁具备逻辑级对抗覆盖。摄像头与 WebView 运行时路径的真机验收进行中，已验证/未验证范围见 Release 说明。
+
+### English
+
+An Android client for the **DeepSeek Harness (DSH)** — a fork of the open-source DSH Mobile app (MIT) extended with a device-token bridge mode and a scan-to-pair Web UI mode. Drive a harness running on your computer from your phone, over LAN or internet. See the sections above; build with `./gradlew :app:assembleDebug`.
