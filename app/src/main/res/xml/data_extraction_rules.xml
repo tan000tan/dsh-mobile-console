@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 阶段 A 问题 A-10 加固：本应用的全部本地数据只有连接凭据（主机配置，已 Keystore 加密）与
+     偏好设置。凭据密文依赖本机 Keystore 密钥，跨设备不可解密——备份它们只会带来无用的密文。
+     因此把应用数据整体排除出云备份与设备迁移：备份面=0，且换机流程本来就走"重新配对"。 -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

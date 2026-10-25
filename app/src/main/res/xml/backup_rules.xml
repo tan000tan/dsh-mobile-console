@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 及更早版本的 full-backup 规则：与 data_extraction_rules 同策略——整体排除。
+     （本应用 minSdk 26，此文件覆盖 API 26–31 的自动备份行为。） -->
+<full-backup-content>
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>
