@@ -28,12 +28,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -47,7 +49,15 @@ import com.labteto.dshmobile.ui.theme.DsSpacing
 import com.labteto.dshmobile.ui.theme.DsTheme
 import com.labteto.dshmobile.ui.theme.DsType
 import com.labteto.dshmobile.webview.PairingDomainWhitelist
+import kotlinx.coroutines.delay
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+
+/**
+ * Budget for the first page of a pairing session. A tunnel origin reachable from the computer
+ * answers in single-digit seconds (measured); 25 covers a slow mobile network without letting a
+ * blackholed connection — which the WebView may never error out on its own — spin forever.
+ */
+private const val LOAD_TIMEOUT_MS = 25_000L
 
 /**
  * The Phase 2 shell: the official Web GUI, served by the `dsh-remote-web-ui` plugin, running
@@ -101,6 +111,23 @@ fun RemoteWebViewScreen(
     var failed by remember { mutableStateOf<String?>(null) }
     var revoked by remember { mutableStateOf(false) }
     var lastLoaded by remember { mutableStateOf<String?>(null) }
+    // Whether this screen has ever rendered a page. The loading overlay and the load timeout
+    // apply only until then: a first load that never arrives is the phone-network-is-dead case
+    // (a blackholed connection errors slowly or never, and "Loading…" would otherwise spin
+    // forever), while an in-GUI navigation is covered by the chrome already on screen.
+    var everLoaded by remember { mutableStateOf(false) }
+
+    // First-load watchdog: if nothing has rendered within the budget, say so through the failure
+    // overlay instead of spinning. Retrying is one tap; the honest state beats a fake one.
+    val firstLoadContext = LocalContext.current
+    LaunchedEffect(everLoaded, url) {
+        if (!everLoaded) {
+            delay(LOAD_TIMEOUT_MS)
+            if (!everLoaded && !loaded && failed == null) {
+                failed = firstLoadContext.getString(R.string.scanweb_load_timeout)
+            }
+        }
+    }
 
     // Back is history-first: the GUI is a multi-page app, and a back that exits on the first
     // press would throw the user out of a page they only just opened (plan P7).
@@ -160,6 +187,7 @@ fun RemoteWebViewScreen(
 
                         override fun onPageFinished(view: WebView, requestUrl: String) {
                             loaded = true
+                            everLoaded = true
                             // Not optional: cookies live in RAM until flushed, and a process
                             // death before the next flush is how a pairing silently evaporates.
                             CookieManager.getInstance().flush()
@@ -216,7 +244,8 @@ fun RemoteWebViewScreen(
 
         // Progress and failure read as states of this screen, not of a browser: until the first
         // frame there is nothing to interact with, and a failed main frame has a retry and an out.
-        if (!loaded && failed == null) {
+        // In-GUI navigations keep the old page visible, the way a browser tab does.
+        if (!loaded && failed == null && !everLoaded) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(stringResource(R.string.common_loading), style = DsType.std14, color = colors.labelTertiary)
             }

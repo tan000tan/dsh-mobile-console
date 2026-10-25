@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">إلغاء الاقتران (مسح بيانات اعتماد هذا الهاتف)</string>
     <string name="scanweb_revoked">انتهت صلاحية الجلسة — قد يكون الجهاز مُلغى. امسح مرة أخرى.</string>
     <string name="scanweb_fail_rescan">امسح مرة أخرى</string>
+    <string name="scanweb_load_timeout">لم يكتمل التحميل بعد 25 ثانية — الشبكة الحالية لا تصل إلى الكمبيوتر (أو أنه متوقف). أعد المحاولة أو امسح من شبكة أخرى.</string>
 </resources>

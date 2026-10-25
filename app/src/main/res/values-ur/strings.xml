@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">جوڑ توڑیں (اس فون کی اسناد مٹائیں)</string>
     <string name="scanweb_revoked">سیشن اب جائز نہیں — ڈیوائس منسوخ ہو سکتی ہے۔ دوبارہ اسکین کریں۔</string>
     <string name="scanweb_fail_rescan">دوبارہ اسکین کریں</string>
+    <string name="scanweb_load_timeout">25 سیکنڈ میں لوڈ نہیں ہوا — موجودہ نیٹ ورک کمپیوٹر تک نہیں پہنچ رہا (یا وہ بند ہے)۔ دوبارہ کوشش کریں یا دوسرے نیٹ ورک سے اسکین کریں۔</string>
 </resources>

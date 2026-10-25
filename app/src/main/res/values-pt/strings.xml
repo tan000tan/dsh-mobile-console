@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">Desparear (apaga as credenciais deste telefone)</string>
     <string name="scanweb_revoked">A sessão não é mais válida: o dispositivo pode ter sido revogado. Escaneie de novo.</string>
     <string name="scanweb_fail_rescan">Escaneie de novo</string>
+    <string name="scanweb_load_timeout">Sem carregar após 25 s — a rede atual não alcança o computador (ou ele está desligado). Tente de novo ou escaneie de outra rede.</string>
 </resources>

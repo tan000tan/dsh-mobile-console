@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">ยกเลิกการจับคู่ (ลบข้อมูลรับรองของโทรศัพท์นี้)</string>
     <string name="scanweb_revoked">เซสชันใช้ไม่ได้แล้ว — อุปกรณ์อาจถูกเพิกถอน สแกนอีกครั้ง</string>
     <string name="scanweb_fail_rescan">สแกนอีกครั้ง</string>
+    <string name="scanweb_load_timeout">โหลดไม่เสร็จใน 25 วินาที — เครือข่ายปัจจุบันไปไม่ถึงคอมพิวเตอร์ (หรือปิดอยู่) ลองใหม่ หรือสแกนจากเครือข่ายอื่น</string>
 </resources>

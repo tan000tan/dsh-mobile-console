@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">Desemparejar (borra las credenciales de este teléfono)</string>
     <string name="scanweb_revoked">La sesión ya no es válida: el dispositivo pudo ser revocado. Escanea de nuevo.</string>
     <string name="scanweb_fail_rescan">Escanear de nuevo</string>
+    <string name="scanweb_load_timeout">Sin cargar tras 25 s: la red actual no llega al ordenador (o está apagado). Reintenta o escanea desde otra red.</string>
 </resources>

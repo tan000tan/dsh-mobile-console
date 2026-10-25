@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">पेयर हटाएं (इस फ़ोन के क्रेडेंशियल मिटाएं)</string>
     <string name="scanweb_revoked">सत्र अब मान्य नहीं — डिवाइस हटाया गया हो सकता है। फिर स्कैन करें।</string>
     <string name="scanweb_fail_rescan">फिर स्कैन करें</string>
+    <string name="scanweb_load_timeout">25 सेकंड में लोड नहीं हुआ — मौजूदा नेटवर्क कंप्यूटर तक नहीं पहुँच रहा (या वह बंद है)। पुनः प्रयास करें या दूसरे नेटवर्क से स्कैन करें।</string>
 </resources>

@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">Отвязать (удалить учётные данные этого телефона)</string>
     <string name="scanweb_revoked">Сессия недействительна: устройство могло быть отозвано. Отсканируйте снова.</string>
     <string name="scanweb_fail_rescan">Сканировать снова</string>
+    <string name="scanweb_load_timeout">Не загрузилось за 25 с — текущая сеть не достигает компьютер (или он выключен). Повторите или отсканируйте из другой сети.</string>
 </resources>

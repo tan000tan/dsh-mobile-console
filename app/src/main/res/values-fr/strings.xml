@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">Délier l\'appareil (efface ses identifiants)</string>
     <string name="scanweb_revoked">Session plus valide : appareil peut-être révoqué, rescannez.</string>
     <string name="scanweb_fail_rescan">Rescanner</string>
+    <string name="scanweb_load_timeout">Pas charg\'é après 25 s : le réseau actuel n\'atteint pas l\'ordinateur (ou il est éteint). Réessayez ou rescannez depuis un autre réseau.</string>
 </resources>

@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">পেয়ার মুছুন (এই ফোনের পরিচয়পত্র মুছে ফেলুন)</string>
     <string name="scanweb_revoked">সেশন আর বৈধ নয় — ডিভাইস বাতিল হতে পারে। আবার স্ক্যান করুন।</string>
     <string name="scanweb_fail_rescan">আবার স্ক্যান করুন</string>
+    <string name="scanweb_load_timeout">২৫ সেকেন্ডেও লোড সম্পন্ন হয়নি — বর্তমান নেটওয়ার্ক কম্পিউটারে পৌঁছাচ্ছে না (বা কম্পিউটার বন্ধ)। আবার চেষ্টা করুন বা অন্য নেটওয়ার্ক থেকে স্ক্যান করুন।</string>
 </resources>

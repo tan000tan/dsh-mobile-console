@@ -679,4 +679,5 @@
     <string name="scanweb_unpair">解除配对（清除本机凭据）</string>
     <string name="scanweb_revoked">会话已失效：设备可能已被撤销，请重新扫码。</string>
     <string name="scanweb_fail_rescan">重新扫码</string>
+    <string name="scanweb_load_timeout">加载超过 25 秒未完成：当前网络到不了电脑（或电脑端未开）。可重试，或换到能访问的网络后重新扫码。</string>
 </resources>
