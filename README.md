@@ -51,7 +51,7 @@ DSH_VERSION_NAME=0.19.0 ./gradlew :app:assembleRelease   # Release（未提供 k
 
 ## 🌉 电脑端桥接
 
-见 [`bridge/README.md`](bridge/README.md)。单文件 Node ≥ 20 服务：
+见 [`bridge/README.md`](bridge/README.md) 及独立电脑端桥接仓库 [`tan000tan/dsh-mobile-bridge`](https://github.com/tan000tan/dsh-mobile-bridge)。单文件 Node ≥ 20 服务：
 
 ```bash
 node bridge.js bridge.config.json
